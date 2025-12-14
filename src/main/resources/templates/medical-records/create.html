@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="layout :: head(title='Новая медицинская карта')"></head>
+<body>
+<div th:fragment="content">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-person-plus me-2"></i>Создание новой медицинской карты
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/medical-records}" th:object="${medicalRecord}" method="post">
+                            <div class="mb-3">
+                                <label for="recordNumber" class="form-label">Номер карты *</label>
+                                <input type="text" class="form-control" id="recordNumber"
+                                       th:field="*{recordNumber}" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('recordNumber')}"
+                                     th:errors="*{recordNumber}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="insurancePolicy" class="form-label">Страховой полис *</label>
+                                <input type="text" class="form-control" id="insurancePolicy"
+                                       th:field="*{insurancePolicy}" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('insurancePolicy')}"
+                                     th:errors="*{insurancePolicy}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="attendingPhysician" class="form-label">Лечащий врач *</label>
+                                <input type="text" class="form-control" id="attendingPhysician"
+                                       th:field="*{attendingPhysician}" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('attendingPhysician')}"
+                                     th:errors="*{attendingPhysician}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Отделение *</label>
+                                <select class="form-select" id="department" th:field="*{department}" required>
+                                    <option value="">Выберите отделение</option>
+                                    <option value="Терапевтическое">Терапевтическое</option>
+                                    <option value="Хирургическое">Хирургическое</option>
+                                    <option value="Кардиология">Кардиология</option>
+                                    <option value="Неврология">Неврология</option>
+                                    <option value="Офтальмология">Офтальмология</option>
+                                </select>
+                                <div class="text-danger" th:if="${#fields.hasErrors('department')}"
+                                     th:errors="*{department}"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a th:href="@{/medical-records}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left me-1"></i>Назад
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save me-1"></i>Создать карту
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

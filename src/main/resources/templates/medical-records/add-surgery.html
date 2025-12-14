@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="layout :: head(title='Добавить операцию')"></head>
+<body>
+<div th:fragment="content">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-scissors me-2"></i>Добавить операцию
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/medical-records/{id}/add-surgery(id=${recordId})}"
+                              th:object="${surgery}" method="post">
+                            <div class="mb-3">
+                                <label for="date" class="form-label">Дата операции *</label>
+                                <input type="date" class="form-control" id="date"
+                                       th:field="*{date}" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('date')}"
+                                     th:errors="*{date}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="diagnosis" class="form-label">Диагноз *</label>
+                                <input type="text" class="form-control" id="diagnosis"
+                                       th:field="*{diagnosis}" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('diagnosis')}"
+                                     th:errors="*{diagnosis}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="responsibleDoctor" class="form-label">Хирург *</label>
+                                <input type="text" class="form-control" id="responsibleDoctor"
+                                       th:field="*{responsibleDoctor}" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('responsibleDoctor')}"
+                                     th:errors="*{responsibleDoctor}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Название операции *</label>
+                                <input type="text" class="form-control" id="name"
+                                       th:field="*{name}" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('name')}"
+                                     th:errors="*{name}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="anesthesia" class="form-label">Анестезия *</label>
+                                <select class="form-select" id="anesthesia" th:field="*{anesthesia}" required>
+                                    <option value="">Выберите тип анестезии</option>
+                                    <option value="Общая">Общая</option>
+                                    <option value="Местная">Местная</option>
+                                    <option value="Спинальная">Спинальная</option>
+                                    <option value="Эпидуральная">Эпидуральная</option>
+                                </select>
+                                <div class="text-danger" th:if="${#fields.hasErrors('anesthesia')}"
+                                     th:errors="*{anesthesia}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="duration" class="form-label">Длительность (минут) *</label>
+                                <input type="number" class="form-control" id="duration"
+                                       th:field="*{duration}" min="1" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('duration')}"
+                                     th:errors="*{duration}"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a th:href="@{/medical-records/{id}(id=${recordId})}"
+                                   class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left me-1"></i>Отмена
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save me-1"></i>Добавить операцию
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
